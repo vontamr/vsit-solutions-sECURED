@@ -23,6 +23,56 @@ window.addEventListener('load', initTailwind);
 <style>
 body { font-family: 'Inter', system_ui, sans-serif; }
 </style>
+<!--
+  TRACKING PLACEHOLDERS — keep this block commented until each ID is filled in.
+  TODO(GA4): replace G-XXXXXXXX with the VSIT Secured GA4 measurement ID, then uncomment the GA4 snippet.
+  TODO(META-PIXEL): replace META_PIXEL_ID with the Meta Pixel ID, then uncomment the Meta snippet.
+  TODO(LINKEDIN-INSIGHT): replace LINKEDIN_PARTNER_ID with the LinkedIn Insight Tag partner ID, then uncomment the LinkedIn snippet.
+  TODO(X-PIXEL): replace X_PIXEL_ID with the X (Twitter) pixel ID, then uncomment the X snippet.
+  TODO(TIKTOK-PIXEL): replace TIKTOK_PIXEL_ID with the TikTok Pixel ID, then uncomment the TikTok snippet.
+
+  GA4:
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXX');
+  </script>
+
+  Meta Pixel:
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'META_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+
+  LinkedIn Insight:
+  <script>
+    _linkedin_partner_id = "LINKEDIN_PARTNER_ID";
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+  </script>
+  <script async src="https://snap.licdn.com/li.lms-analytics/insight.min.js"></script>
+
+  X Pixel:
+  <script>
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    twq('config','X_PIXEL_ID');
+  </script>
+
+  TikTok Pixel:
+  <script>
+    !function (w, d, t) { w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+    ttq.load('TIKTOK_PIXEL_ID');
+    ttq.page();
+    }(window, document, 'ttq');
+  </script>
+-->
 </head>
 <body class="bg-black text-white font-sans">
 
@@ -71,6 +121,13 @@ Book Call
 </div>
 </div>
 </nav>
+
+<aside class="bg-emerald-500 text-black" role="region" aria-label="Black Friday Cyber Monday offer">
+<div class="max-w-7xl mx-auto px-5 md:px-6 py-3 text-sm md:text-base text-center font-medium">
+Through Cyber Monday: book a free Zero Trust assessment. Start a monthly Starter or Pro plan by December 1, 2026, and your first month is waived. Start the assessment below.
+</div>
+</aside>
+
 
 <!-- Hero -->
 <section class="py-16 border-b border-zinc-800">
