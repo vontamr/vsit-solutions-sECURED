@@ -19,11 +19,10 @@
   const DISPLAY_MONTHLY_RATES = { starter: 99, pro: 149, enterprise: 199 };
   const SERVER_MULTIPLIER = 1.2;
 
-  // TODO(STARTER-MONTHLY-LINK): Replace this empty string with the new $99
-  // Starter monthly Stripe Payment Link URL once it is created. Do not use
-  // the old $50 Starter monthly link:
-  // https://buy.stripe.com/5kQeVe2bN9lu5XofXv0ZW00
-  const STARTER_MONTHLY_PAYMENT_LINK = "";
+  // $99 / workstation / month Starter Payment Link (Stripe: "Starter monthly 99",
+  // recurring monthly, adjustable quantity 1-99). Do not use the old $50 Starter
+  // monthly link (https://buy.stripe.com/5kQeVe2bN9lu5XofXv0ZW00).
+  const STARTER_MONTHLY_PAYMENT_LINK = "https://buy.stripe.com/00w6oI17JgNWbhI5iR0ZW0d";
 
   const STRIPE_LINKS = {
     starter: {
@@ -86,8 +85,7 @@
    * so the amount due today is 12 × the on-page annual total, which matches
    * how the Pro and Enterprise annual links are priced.
    *
-   * If a link is not configured yet (Starter monthly until the $99 Payment
-   * Link exists), ready is false and url is empty. Callers must not open
+   * If a link is not configured, ready is false and url is empty. Callers must not open
    * checkout in that case.
    */
   function buildCheckout(plan, workstations, servers, billingCycle) {
