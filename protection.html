@@ -491,6 +491,8 @@ const sv = parseInt(document.getElementById('servers').value) || 0;
 const info = window.VSITPricing.buildCheckout(plan, ws, sv, currentBillingCycle);
 summary.textContent = window.VSITPricing.checkoutSummaryText(info);
 summary.dataset.checkoutUrl = info.url;
+const acceptBtn = document.getElementById('accept-btn');
+if (acceptBtn) acceptBtn.textContent = info.invoice ? 'Accept & Request Invoice' : 'Accept & Proceed to Secure Checkout';
 }
 }
 
@@ -513,6 +515,10 @@ const ws = parseInt(document.getElementById('workstations').value) || 0;
 const sv = parseInt(document.getElementById('servers').value) || 0;
 if (window.VSITPricing && pendingPlan) {
 const info = window.VSITPricing.buildCheckout(pendingPlan, ws, sv, currentBillingCycle);
+if (info.invoice) {
+window.location.href = info.invoiceUrl;
+return;
+}
 if (!info.ready || !info.url) {
 alert(info.error || "Checkout for this plan is not available yet. Book a free assessment or contact us to start.");
 return;

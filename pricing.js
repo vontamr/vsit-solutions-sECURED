@@ -76,6 +76,39 @@
     });
   }
 
+  // Orders of 10+ devices, or any servers, are not sold through a Payment Link
+  // (whole-number quantities cannot match volume discounts or the 1.2x server rate).
+  // They go through a "Request an invoice" email instead.
+  const INVOICE_EMAIL = "info@vsitsecured.com";
+  const INVOICE_DEVICE_THRESHOLD = 10;
+
+  function needsInvoice(workstations, servers) {
+    const ws = parseInt(workstations, 10) || 0;
+    const sv = parseInt(servers, 10) || 0;
+    return sv > 0 || ws + sv >= INVOICE_DEVICE_THRESHOLD;
+  }
+
+  function buildInvoiceRequest(plan, ws, sv, billingCycle) {
+    const planLabel = plan.charAt(0).toUpperCase() + plan.slice(1);
+    const displayedTotal = getDisplayedTotal(plan, ws, sv, billingCycle);
+    const subject = "Invoice request: VSIT Secured " + planLabel + " | " + ws + " workstations, "
+      + sv + " servers | " + billingCycle + " billing";
+    const body = "Hello VSIT Secured,\n\nPlease send an invoice for:\n"
+      + "Plan: " + planLabel + "\nWorkstations: " + ws + "\nServers: " + sv
+      + "\nBilling: " + billingCycle + "\nQuoted total on site: " + formatMoney(displayedTotal) + "/mo"
+      + (billingCycle === "annual" ? " billed annually" : "")
+      + "\n\nCompany name:\nContact name and phone:\n";
+    const mailto = "mailto:" + INVOICE_EMAIL + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+    return {
+      plan: plan, billingCycle: billingCycle, workstations: ws, servers: sv, devices: ws + sv,
+      displayedTotal: displayedTotal, quantity: 0, chargedTotal: 0, delta: 0,
+      link: "", url: "", clientReferenceId: "",
+      ready: false, invoice: true, invoiceUrl: mailto, invoiceSubject: subject,
+      error: ""
+    };
+  }
+
   /**
    * Build a Payment Link URL whose charged amount is as close as possible
    * to the on-page total (monthly) or to 12× that total (annual).
@@ -91,6 +124,9 @@
   function buildCheckout(plan, workstations, servers, billingCycle) {
     const ws = parseInt(workstations, 10) || 0;
     const sv = parseInt(servers, 10) || 0;
+    if (needsInvoice(ws, sv)) {
+      return buildInvoiceRequest(plan, ws, sv, billingCycle);
+    }
     if (!STRIPE_LINKS[plan] || STRIPE_LINKS[plan][billingCycle] === undefined) {
       throw new Error("Unknown plan or billing cycle: " + plan + " " + billingCycle);
     }
@@ -116,6 +152,7 @@
         url: "",
         clientReferenceId: "",
         ready: false,
+        invoice: false,
         error: "The $99 Starter monthly checkout link is not available yet. Book a free assessment or contact us to start."
       };
     }
@@ -142,11 +179,19 @@
       url: url,
       clientReferenceId: ref,
       ready: true,
+      invoice: false,
       error: ""
     };
   }
 
   function checkoutSummaryText(info) {
+    if (info.invoice) {
+      return "Quote: " + formatMoney(info.displayedTotal) + "/mo"
+        + (info.billingCycle === "annual" ? " billed annually" : "")
+        + " for " + info.workstations + " workstations and " + info.servers + " servers. "
+        + "Orders of 10+ devices or any servers are invoiced instead of paid by card checkout. "
+        + "Continue to email us an invoice request with these details.";
+    }
     if (!info.ready) {
       return info.error || "Checkout for this plan is not available yet.";
     }
@@ -178,6 +223,7 @@
     STRIPE_LINKS: STRIPE_LINKS,
     STRIPE_UNIT_PRICES: STRIPE_UNIT_PRICES,
     SERVER_MULTIPLIER: SERVER_MULTIPLIER,
+    needsInvoice: needsInvoice,
     getVolumeDiscount: getVolumeDiscount,
     getDisplayedTotal: getDisplayedTotal,
     buildCheckout: buildCheckout,
