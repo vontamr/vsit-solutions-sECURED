@@ -451,9 +451,9 @@ document.getElementById('starter-qty').textContent = total;
 document.getElementById('pro-qty').textContent = total;
 document.getElementById('enterprise-qty').textContent = total;
 
-document.getElementById('starter-cost').textContent = '$' + starterTotal + (currentBillingCycle === 'annual' ? '/yr' : '/mo');
-document.getElementById('pro-cost').textContent = '$' + proTotal + (currentBillingCycle === 'annual' ? '/yr' : '/mo');
-document.getElementById('enterprise-cost').textContent = '$' + entTotal + (currentBillingCycle === 'annual' ? '/yr' : '/mo');
+document.getElementById('starter-cost').textContent = currentBillingCycle === 'annual' ? '$' + starterTotal.toLocaleString() + '/mo billed annually ($' + (starterTotal * 12).toLocaleString() + '/yr)' : '$' + starterTotal.toLocaleString() + '/mo';
+document.getElementById('pro-cost').textContent = currentBillingCycle === 'annual' ? '$' + proTotal.toLocaleString() + '/mo billed annually ($' + (proTotal * 12).toLocaleString() + '/yr)' : '$' + proTotal.toLocaleString() + '/mo';
+document.getElementById('enterprise-cost').textContent = currentBillingCycle === 'annual' ? '$' + entTotal.toLocaleString() + '/mo billed annually ($' + (entTotal * 12).toLocaleString() + '/yr)' : '$' + entTotal.toLocaleString() + '/mo';
 
 const savingsEl = document.getElementById('pro-savings');
 if (currentBillingCycle === 'annual') {

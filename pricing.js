@@ -81,7 +81,7 @@
    * to the on-page total (monthly) or to 12× that total (annual).
    *
    * Annual Payment Links bill a full year upfront. The on-page annual figure
-   * is the discounted monthly rate labeled /yr (it is not multiplied by 12),
+   * is the discounted monthly rate (shown as /mo billed annually),
    * so the amount due today is 12 × the on-page annual total, which matches
    * how the Pro and Enterprise annual links are priced.
    *
@@ -156,9 +156,8 @@
       + " (" + info.quantity + " × " + formatMoney(info.unitPrice)
       + " Payment Link units).";
     if (info.billingCycle === "annual") {
-      text += " The on-page annual total is " + formatMoney(info.displayedTotal)
-        + " (20% off the monthly rate, not multiplied by 12). "
-        + "Annual Payment Links bill a full year, so the amount due today is 12 × that figure ("
+      text += " On-page quote: " + formatMoney(info.displayedTotal)
+        + "/mo billed annually (20% off monthly). Annual plans bill a full year upfront, so the amount due today is 12 × that ("
         + formatMoney(info.target) + ").";
     } else {
       text += " On-page total: " + formatMoney(info.displayedTotal) + "/mo.";
